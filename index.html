@@ -1058,8 +1058,10 @@
         btn.style.color = '#C97B85';
       });
       var activeBtn = document.getElementById('btn-' + id);
-      activeBtn.style.backgroundColor = '#C97B85';
-      activeBtn.style.color = '#F5E9DD';
+      if (activeBtn) {
+        activeBtn.style.backgroundColor = '#C97B85';
+        activeBtn.style.color = '#F5E9DD';
+      }
     }
 
     function addToCart(button) {
