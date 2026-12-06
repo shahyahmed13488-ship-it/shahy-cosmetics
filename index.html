@@ -40,6 +40,41 @@ body > div[style*="background-color:#F5E9DD"]{background-color:transparent !impo
     </div>
   </header>
 
+  <!-- Search + sticky category bar -->
+  <style>
+  #sx-bar{position:sticky; top:0; z-index:50; background:rgba(255,251,248,0.97); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border-bottom:1px solid #F0D5D9; box-shadow:0 2px 8px rgba(201,123,133,0.12); padding:8px 0 6px;}
+  #sx-bar .sx-search{position:relative; max-width:560px; margin:0 auto 6px; padding:0 14px; box-sizing:border-box;}
+  #sx-bar .sx-ico{position:absolute; top:50%; right:26px; width:18px; height:18px; margin-top:-9px; pointer-events:none;}
+  #sx-input{display:block; width:100%; height:38px; box-sizing:border-box; border:1.5px solid #D9A0A8; border-radius:19px; background:#FFFFFF; color:#7A4650; font-family:inherit; font-size:16px; padding:0 40px 0 40px; outline:none; -webkit-appearance:none; appearance:none;}
+  #sx-input:focus{border-color:#C97B85;}
+  #sx-input::placeholder{color:#B58A91;}
+  #sx-clear{position:absolute; top:50%; left:22px; width:28px; height:28px; margin-top:-14px; border:none; border-radius:50%; background:#F5E9DD; color:#C97B85; font-size:18px; line-height:28px; padding:0; cursor:pointer; display:none;}
+  #sx-bar .sx-pills{display:flex; gap:8px; overflow-x:auto; padding:2px 14px 4px; -webkit-overflow-scrolling:touch; scrollbar-width:none;}
+  #sx-bar .sx-pills::-webkit-scrollbar{display:none;}
+  #sx-bar .sx-pills > :first-child{margin-inline-start:auto;}
+  #sx-bar .sx-pills > :last-child{margin-inline-end:auto;}
+  .sx-pill{flex:0 0 auto; white-space:nowrap; border:1px solid #D9A0A8; background:#FFFFFF; color:#C97B85; border-radius:16px; padding:5px 14px; font-family:inherit; font-size:13px; line-height:1.3; cursor:pointer;}
+  .sx-pill.on{background:#C97B85; color:#F5E9DD; border-color:#C97B85;}
+  .category-section{scroll-margin-top:calc(var(--sxh,92px) + 6px);}
+  .sx-hide{display:none !important;}
+  .sx-show{display:flex !important;}
+  @media (max-width:1100px){
+    section > div[style*="margin-bottom:35px"]{flex-wrap:nowrap !important; justify-content:flex-start !important; overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none; padding-bottom:4px; gap:12px !important;}
+    section > div[style*="margin-bottom:35px"]::-webkit-scrollbar{display:none;}
+    section > div[style*="margin-bottom:35px"] > .cat-btn{flex:0 0 104px; width:104px !important;}
+  }
+  #sx-empty{display:none; text-align:center; color:#C97B85; font-size:17px; padding:30px 10px 40px;}
+  </style>
+  <div id="sx-bar">
+    <div class="sx-search">
+      <svg class="sx-ico" viewBox="0 0 24 24" fill="none" stroke="#C97B85" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      <input id="sx-input" type="text" dir="rtl" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="ابحثي عن منتج..." aria-label="بحث" />
+      <button id="sx-clear" type="button" aria-label="مسح">&times;</button>
+    </div>
+    <div class="sx-pills"><button type="button" class="sx-pill" data-cat="puresaudi">Pure Saudi</button><button type="button" class="sx-pill" data-cat="facemasks">Face Masks</button><button type="button" class="sx-pill" data-cat="serums">Serums</button><button type="button" class="sx-pill" data-cat="haircare">Hair Care</button><button type="button" class="sx-pill" data-cat="bodycare">Body Care</button><button type="button" class="sx-pill" data-cat="skincare">Skin Care</button><button type="button" class="sx-pill" data-cat="makeup">Makeup &amp; Beauty</button><button type="button" class="sx-pill" data-cat="lipgloss">Lip Gloss</button><button type="button" class="sx-pill" data-cat="Foot care">Foot Care</button><button type="button" class="sx-pill" data-cat="soap">Soap</button></div>
+  </div>
+
+
   <!-- Cart Panel -->
   <div id="cart-panel" style="display:none; position:fixed; top:0; left:0; width:300px; height:100%; background-color:#FFFFFF; box-shadow:2px 0 10px rgba(0,0,0,0.2); z-index:100; padding:20px; overflow-y:auto;">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
@@ -1340,6 +1375,92 @@ body > div[style*="background-color:#F5E9DD"]{background-color:transparent !impo
 
       window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
     }
+  </script>
+
+
+  <script>
+  (function(){
+    var bar=document.getElementById('sx-bar'), input=document.getElementById('sx-input'), clr=document.getElementById('sx-clear');
+    var sections=[].slice.call(document.querySelectorAll('.category-section'));
+    var pillEls=[].slice.call(bar.querySelectorAll('.sx-pill'));
+    var catLabel={}; pillEls.forEach(function(p){catLabel[p.getAttribute('data-cat')]=p.textContent;});
+    function norm(s){
+      return (s||'').toString().toLowerCase().normalize('NFKD')
+        .replace(/[\u0300-\u036f\u064B-\u065F\u0670\u0640]/g,'')
+        .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064A').replace(/\u0629/g,'\u0647')
+        .replace(/\s+/g,' ').trim();
+    }
+    var empty=document.createElement('div'); empty.id='sx-empty'; empty.textContent='مفيش نتائج';
+    sections[0].parentNode.insertBefore(empty, sections[0]);
+    var names=new Map();
+    sections.forEach(function(sec){
+      [].slice.call(sec.querySelectorAll('.product-card')).forEach(function(c){
+        var h=c.querySelector('h3'); names.set(c, norm((h?h.textContent:'')+' '+(c.getAttribute('data-name')||'')+' '+(catLabel[sec.id]||'')));
+      });
+    });
+    var searching=false;
+    function setH(){ document.documentElement.style.setProperty('--sxh', bar.offsetHeight+'px'); }
+    setH(); window.addEventListener('resize', setH); window.addEventListener('load', setH);
+    function clearSearch(){
+      if(!searching && !input.value){ clr.style.display='none'; return; }
+      searching=false; input.value=''; clr.style.display='none'; empty.style.display='none';
+      document.querySelectorAll('.sx-hide,.sx-show').forEach(function(e){ e.classList.remove('sx-hide','sx-show'); });
+      mark();
+    }
+    function run(){
+      var raw=input.value; clr.style.display=raw?'block':'none';
+      var toks=norm(raw).split(' ').filter(Boolean);
+      if(!toks.length){ clearSearch(); return; }
+      var wasSearching=searching; searching=true; var total=0, first=null;
+      sections.forEach(function(sec){
+        var any=false;
+        [].slice.call(sec.children).forEach(function(ch){
+          if(ch.classList.contains('product-card')){
+            var n=names.get(ch)||''; var ok=toks.every(function(t){return n.indexOf(t)!==-1;});
+            ch.classList.toggle('sx-hide',!ok); if(ok){any=true; total++;}
+          } else { ch.classList.add('sx-hide'); }
+        });
+        sec.classList.toggle('sx-show',any); sec.classList.toggle('sx-hide',!any);
+        if(any && !first) first=sec;
+      });
+      empty.style.display=total?'none':'block'; mark();
+      var target=first||empty;
+      var top=target.getBoundingClientRect().top;
+      if(!wasSearching || top>window.innerHeight*0.6 || top<bar.offsetHeight){
+        target.scrollIntoView({behavior:wasSearching?'auto':'smooth', block:'start'});
+      }
+    }
+    input.addEventListener('input', run);
+    input.addEventListener('keydown', function(e){
+      if(e.key==='Enter'){ e.preventDefault(); input.blur(); }
+      if(e.key==='Escape'){ clearSearch(); }
+    });
+    clr.addEventListener('click', function(){ clearSearch(); input.focus(); });
+    document.addEventListener('click', function(e){
+      if(e.target.closest && e.target.closest('.cat-btn')) clearSearch();
+    }, true);
+    function activeId(){
+      for(var i=0;i<sections.length;i++){ if(sections[i].style.display==='flex') return sections[i].id; }
+      return null;
+    }
+    function mark(){
+      var id=searching?null:activeId();
+      pillEls.forEach(function(p){ p.classList.toggle('on', p.getAttribute('data-cat')===id); });
+    }
+    pillEls.forEach(function(p){
+      p.addEventListener('click', function(){
+        var id=p.getAttribute('data-cat');
+        clearSearch();
+        window.showCategory(id);
+        mark();
+        p.scrollIntoView({inline:'center', block:'nearest', behavior:'smooth'});
+        var sec=document.getElementById(id);
+        if(sec) sec.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+    document.addEventListener('click', function(){ setTimeout(mark,0); });
+    mark();
+  })();
   </script>
 
 </body>
