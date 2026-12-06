@@ -2,6 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shahy Cosmetics</title>
 </head>
 <body style="margin:0; background-color:#F5E9DD; font-family: Arial,  sans-serif;">
@@ -38,7 +39,7 @@
 
   <!-- Logo Hero -->
   <div style="background-color:#F5E9DD; padding:20px; text-align:center;">
-    <img src="images/logo.png" style="max-width:220px;" />
+    <div style="font-family: Georgia, 'Times New Roman', serif; font-size:36px; font-weight:bold; color:#C97B85; letter-spacing:1px;">Shahy Cosmetics</div>
   </div>
 
   <!-- Category Tabs -->
@@ -299,7 +300,7 @@
 
             <div class="product-card" data-name="سيروم بديل الليزر    " data-price="120" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-          <img src="images/سيروم بديل الليزر .jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+          <img src="images/سيروم بديل الليزر لتقليل نمو شعر الجسم.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
           <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">سيروم بديل الليزر </h3>
@@ -381,13 +382,46 @@
         </div>
       </div>
 
-            <div class="product-card" data-name="كريم تصفيف الشعر" data-price="160" style="width:220px;">
+            <div class="product-card" data-name="سيروم معالجة الهيشان والتقصف" data-price="160" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/سيروم معالجة الهيشان والتقصف.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">سيروم معالجةالهيشان والتقصف</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">سيروم معالجة الهيشان والتقصف</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">160 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="كريم ترميم الشعر" data-price="150" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/file_00000000584881f483f9fdd7c9da62e5.png" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">كريم ترميم الشعر</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">150 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="توكة ستان" data-price="10" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/IMG-20261123-WA0047.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">توكة ستان</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">10 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="مشط خشب" data-price="40" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/IMG-20261123-WA0048.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">مشط خشب</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">40 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
@@ -611,6 +645,28 @@
         <div style="padding:15px; text-align:center;">
           <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">مخمريه</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">100 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="ليفة مغربية" data-price="60" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/IMG-20261123-WA0046.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليفة مغربية</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">60 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="اسفنجة تنظيف البشرة" data-price="50" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/IMG-20261123-WA0051.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">اسفنجة تنظيف البشرة</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">50 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
@@ -845,67 +901,67 @@
 <div style="position:relative; border-radius:20px; overflow:hidden; width:100%; margin-bottom:10px;">
   <img src="images/بانر قسم ليب جلوس.jpeg" style="width:100%; height:auto; display:block;" />
 </div>
-      <div class="product-card" data-name="ليب جلوس" data-price="35" style="width:220px;">
+      <div class="product-card" data-name="ليب جلوس ١" data-price="35" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/ليب جلوس 1.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس ١</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">35 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
 
-            <div class="product-card" data-name="ليب جلوس" data-price="45" style="width:220px;">
+            <div class="product-card" data-name="ليب جلوس ٢" data-price="45" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/ليب جلوس 2.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس ٢</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">45 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
 
-            <div class="product-card" data-name="ليب جلوس" data-price="55" style="width:220px;">
+            <div class="product-card" data-name="ليب جلوس ٣" data-price="55" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/ليب جلوس 3.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس ٣</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">55 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
 
-            <div class="product-card" data-name="ليب جلوس" data-price="65" style="width:220px;">
+            <div class="product-card" data-name="ليب جلوس ٤" data-price="65" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/WhatsApp Image 2026-10-16 at 11.51.52 PM.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس ٤</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">65 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
 
-            <div class="product-card" data-name="ليب جلوس" data-price="75" style="width:220px;">
+            <div class="product-card" data-name="ليب جلوس ٥" data-price="75" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/ليب جلوس 5.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس ٥</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">75 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
 
-            <div class="product-card" data-name="ليب جلوس" data-price="85" style="width:220px;">
+            <div class="product-card" data-name="ليب جلوس ٦" data-price="85" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
           <img src="images/ليب جلوس 6.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
-          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس</h3>
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">ليب جلوس ٦</h3>
           <p style="margin:0; font-weight:bold; color:#D9A0A8;">85 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
@@ -917,13 +973,13 @@
 <div style="position:relative; border-radius:20px; overflow:hidden; width:100%; margin-bottom:10px;">
   <img src="images/banner Foot Care.jpeg" style="width:100%; height:auto; display:block;" />
 </div>
-      <div class="product-card" data-name="كالس اوف" data-price="120" style="width:220px;">
+      <div class="product-card" data-name="كالس اوف" data-price="150" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-          <img src="images/كالس اوف.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+          <img src="images/file_00000000042482109d8bf5096d38d022.png" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
           <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">كالس اوف</h3>
-          <p style="margin:0; font-weight:bold; color:#D9A0A8;">120 جنيه</p>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">150 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
@@ -949,13 +1005,57 @@
         </div>
       </div>
 
-            <div class="product-card" data-name="مجموعة القدم" data-price="270" style="width:220px;">
+            <div class="product-card" data-name="مجموعة القدم" data-price="300" style="width:220px;">
         <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
-          <img src="images/banner Foot Care.jpeg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+          <img src="images/IMG-20261206-WA0135.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
         </div>
         <div style="padding:15px; text-align:center;">
           <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">مجموعة القدم</h3>
-          <p style="margin:0; font-weight:bold; color:#D9A0A8;">270 جنيه</p>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">300 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="مبرد قدم" data-price="50" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/IMG-20261123-WA0049.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">مبرد قدم</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">50 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="شراب سيليكون" data-price="100" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/file_00000000b4dc8210bf281e1f3bfe22a1.png" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">شراب سيليكون</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">100 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="جوانتي سيليكون" data-price="100" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/file_00000000efc881f4b991a36d4e8f623d.png" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">جوانتي سيليكون</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">100 جنيه</p>
+          <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
+        </div>
+      </div>
+
+      <div class="product-card" data-name="مجموعة القدم الكبيرة" data-price="450" style="width:220px;">
+        <div style="background-color:#F0EAE2; border-radius:110px 110px 12px 12px; height:220px; overflow:hidden; display:flex; align-items:center; justify-content:center;">
+          <img src="images/IMG-20261202-WA0283.jpg" style="width:100%; height:100%; object-fit:contain; display:block;" />
+        </div>
+        <div style="padding:15px; text-align:center;">
+          <h3 style="margin:5px 0; color:#C97B85; font-size:16px;">مجموعة القدم الكبيرة</h3>
+          <p style="margin:0; font-weight:bold; color:#D9A0A8;">450 جنيه</p>
           <button onclick="addToCart(this)" style="margin-top:8px; padding:8px 16px; background-color:#C97B85; color:#F5E9DD; border:none; border-radius:15px; cursor:pointer;">أضف للسلة</button>
         </div>
       </div>
